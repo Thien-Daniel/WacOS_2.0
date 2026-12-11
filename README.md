@@ -4,17 +4,17 @@
 
 # WacOS
 
-**macOS on top of Windows 11: menu bar, Dock, Finder, Spotlight, Control Center and Liquid Glass, in native C++.**
+**macOS on top of Windows 11: menu bar, Dock, Finder, Spotlight, Control Center and Liquid Glass, in native Rust.**
 
-[![Stars](https://img.shields.io/github/stars/renzyxx/WacOS?style=flat&logo=github&label=Stars)](https://github.com/renzyxx/WacOS/stargazers)
-[![Forks](https://img.shields.io/github/forks/renzyxx/WacOS?style=flat&logo=github&label=Forks)](https://github.com/renzyxx/WacOS/network/members)
-[![Downloads](https://img.shields.io/github/downloads/renzyxx/WacOS/total?style=flat&label=Downloads&color=brightgreen)](https://github.com/renzyxx/WacOS/releases)
-[![Latest release](https://img.shields.io/github/v/release/renzyxx/WacOS?style=flat&label=Release)](https://github.com/renzyxx/WacOS/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/renzyxx/WacOS/build.yml?branch=main&style=flat&label=Build)](https://github.com/renzyxx/WacOS/actions/workflows/build.yml)
+[![Stars](https://img.shields.io/github/stars/renzyxreal/WacOS?style=flat&logo=github&label=Stars)](https://github.com/renzyxreal/WacOS/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/renzyxreal/WacOS/total?style=flat&logo=github&label=Downloads)](https://github.com/renzyxreal/WacOS/releases)
+[![Forks](https://img.shields.io/github/forks/renzyxreal/WacOS?style=flat&logo=github&label=Forks)](https://github.com/renzyxreal/WacOS/forks)
+[![Latest build](https://img.shields.io/github/v/release/renzyxreal/WacOS?style=flat&label=Build)](https://github.com/renzyxreal/WacOS/releases/latest)
+[![Also on GitLab](https://img.shields.io/badge/also_on-GitLab-FC6D26?style=flat&logo=gitlab&logoColor=white)](https://gitlab.com/renzyx/WacOS)
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?style=flat&logo=windows11&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-native-00599C?style=flat&logo=cplusplus&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-native-B7410E?style=flat&logo=rust&logoColor=white)
 
-[![Download WacOS](https://img.shields.io/badge/DOWNLOAD-WacOS_for_Windows_11-0A84FF?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/renzyxx/WacOS/releases/latest)
+[![Download WacOS](https://img.shields.io/badge/DOWNLOAD-WacOS_for_Windows_11-0A84FF?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/renzyxreal/WacOS/releases/latest)
 [![Join the WacOS Discord](https://img.shields.io/badge/DISCORD-Join_us-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/bDVydgSKPv)
 [![Buy me a coffee](https://img.shields.io/badge/BUY_ME_A_COFFEE-renzyx-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/renzyx)
 
@@ -25,7 +25,7 @@ the Dock, Finder, Spotlight, Control Center, Notification Center, Mission Contro
 set of built-in apps. Pick the new macOS 27 **Golden Gate** look, the macOS Tahoe look with Liquid Glass, the
 macOS Sequoia look, or the classic **Mac OS X Leopard** (2007) Aqua look.
 
-Everything is native C++ (Win32, Direct2D, DirectComposition). No Electron, no web views. It uses about 750 MB of RAM
+Everything is native Rust (Win32, Direct2D, DirectComposition). No Electron, no web views. It uses about 750 MB of RAM
 and under 1% CPU on a 3440×1440 desktop.
 
 https://github.com/user-attachments/assets/02e58b90-9ccb-4b63-852a-8c0ebd2c3375
@@ -181,7 +181,7 @@ Gemini and Groq have free plans that are enough to get started.
 
 ## Install
 
-1. Download the `WacOS-<date>.zip` from the [latest release](https://github.com/renzyxx/WacOS/releases/latest).
+1. Download the `WacOS-<date>.zip` from the [latest release](https://github.com/renzyxreal/WacOS/releases/latest).
 2. Extract it anywhere and open **`WacOSSetup.exe`**: one app that installs, updates, changes and uninstalls WacOS,
    in the style of the macOS Installer.
 
@@ -228,10 +228,11 @@ rounded corners) should no longer leave a square frame around them.
 ## Updates
 
 New versions are published as numbered releases (`build-N`). In **System Settings > General > Software Update**,
-WacOS checks GitHub on its own, shows the installed version, the latest one and the commits you don't have yet, and
-**Update Now** opens `WacOSSetup.exe`, which downloads the new package, checks its SHA-256 against the one GitHub
-publishes and installs it (only programs, icons and sounds are replaced; your settings stay).
-GitHub Actions checks that every commit to `main` builds.
+WacOS checks GitHub on its own (GitLab when GitHub can't be reached), shows the installed version, the latest one and the commits you don't have yet, and
+**Update Now** opens `WacOSSetup.exe`, which downloads the new package, checks its SHA-256 against the one published
+with the release and installs it (only programs, icons and sounds are replaced; your settings stay).
+The builds are on [GitHub Releases](https://github.com/renzyxreal/WacOS/releases) and, as a mirror, on GitLab
+(gitlab.com/renzyx/WacOS, [`downloads` branch](https://gitlab.com/renzyx/WacOS/-/tree/downloads)).
 
 ## Is it safe?
 
@@ -248,10 +249,12 @@ Fair question for anything that replaces your taskbar. You don't have to trust t
     and the country code from your Windows region.
   - `suggestqueries.google.com`: Spotlight suggestions. Receives what you type in Spotlight and your language, as
     you type. On by default; `spotlight_google=0` in `%APPDATA%\Shell\ajustes.txt` turns it off.
-  - `api.github.com`, with `github.com` as the fallback: updates. The shell checks 90 seconds after it starts and every
+  - `api.github.com` (the latest release of renzyxreal/WacOS), or `gitlab.com` (`atualizacao.json` on `main`)
+    when GitHub can't be reached: updates. The shell checks 90 seconds after it starts and every
     6 hours (turning off the update notification doesn't stop the check), and so do the Software Update page and
     `WacOSSetup.exe` when you update. The check also sends the installed commit's ID, to list what changed.
-  - `github.com` and `release-assets.githubusercontent.com`: the package download, when you choose to update.
+  - `github.com` (the release), or `gitlab.com` (the `downloads` branch) for a GitLab update: the package
+    download, when you choose to update.
   - Only in the old `instalar.cmd`, for files missing from the package and only if you say yes:
     `devimages-cdn.apple.com` (fonts), `raw.githubusercontent.com` (sounds) and `winget`, which uses its own hosts
     (7-Zip, to unpack the fonts).
@@ -268,8 +271,8 @@ Fair question for anything that replaces your taskbar. You don't have to trust t
   mouse hooks for shortcuts like the Win key and hot corners, and load its title bar DLL into other apps. The
   build-12 package shows [1/66 on VirusTotal](https://www.virustotal.com/gui/file/310ab4f16824500a8d77225fef66a62e499c32d6d5484a8752b119b7f24e67f3),
   a single AI-based heuristic. The install scripts are plain PowerShell you can read: no inline C#, no hidden
-  windows, and the updater checks the package's SHA-256 against the one GitHub publishes. If Microsoft Defender flags it on your PC, it's a false positive that has been
-  reported to Microsoft; please [open an issue](https://github.com/renzyxx/WacOS/issues) with the threat name.
+  windows, and the updater checks the package's SHA-256 against the published one. If Microsoft Defender flags it on your PC, it's a false positive that has been
+  reported to Microsoft; please [open an issue](https://gitlab.com/renzyx/WacOS/-/issues) with the threat name.
 
 ## Testing and stability
 
@@ -291,7 +294,7 @@ records what was changed, how it was checked and what wasn't. Some of the checks
   and the shell and the title bar DLL never wait for the disk, the Registry or another process on a window's
   thread. On a busy disk this took freezes of several seconds in the shell and in apps like Discord and Chrome
   down to a few milliseconds.
-- **Reported bugs** from Reddit, GitHub and Discord are reproduced when possible (videos help a lot!).
+- **Reported bugs** from Reddit, GitLab and Discord are reproduced when possible (videos help a lot!).
 
 Known limits: apps running as administrator can't get the Mac title bar from a shell that isn't elevated, and the
 first install of build-18 or later needs one sign-out so the new title bar loader takes over.
@@ -300,7 +303,7 @@ first install of build-18 or later needs one sign-out so the new title bar loade
 
 - **Dynamic Island**: more activities (inspired by [Atoll](https://github.com/Ebullioscopic/Atoll); no code copied).
 - **Signed releases**, so antivirus heuristics stop flagging the installer scripts.
-- Your idea? [Open an issue](https://github.com/renzyxx/WacOS/issues).
+- Your idea? [Open an issue](https://gitlab.com/renzyx/WacOS/-/issues).
 
 ## Support the project
 
@@ -312,28 +315,29 @@ Starring the repository and sharing it also helps.
 
 ## Build
 
-Requires Visual Studio 2022 (or Build Tools 2022) with the C++ workload.
+WacOS is written in **Rust** since build-63 (the old C++ edition in `src/` is frozen, tag `cpp-final`). Requirements:
+[Rust](https://rustup.rs) (stable, with the `i686-pc-windows-msvc` target for the 32-bit title bar DLL), Visual Studio
+2022 Build Tools (MSVC linker) and the Windows 10/11 SDK (`rc.exe` for icons and version info).
 
 ```
-build.cmd            everything
-build.cmd shell      the shell only (WacOSShell.exe: menu bar, Dock, Spotlight...)
-build.cmd finder     Finder only
-build.cmd janelas    Mac title bars for other apps (WacOSWindow.dll and its fixed loader WacOSGancho.dll,
-                     32 and 64 bit, and WacOSTitleBars.exe)
-build.cmd titulos    WacOSTitleBars.exe only (the title bars without the shell)
-tools\empacotar.ps1  the installer package (dist\WacOS-<date>.zip)
+rustup target add i686-pc-windows-msvc
+powershell -File rust-teste\build-rust.ps1 -Unica     everything, output in rust-teste\dist\WacOS-Unica\bin
+cd rust-teste && cargo build -p wacos-shell            quick check of one crate (shell, finder, ajustes...)
+tools\empacotar.ps1 -Bin rust-teste\dist\WacOS-Unica\bin   the installer package (dist\WacOS-<date>.zip)
 ```
 
 ## Layout
 
-- `src/shell`: the shell (menu bar, Dock, Spotlight, Control Center, Mission Control, Liquid Glass...).
-- `src/finder`, `src/ajustes` (System Settings), `src/monitor` (Activity Monitor) and the other apps in `src/*`.
-- `src/janelas`: Mac title bars injected into other apps' windows (`gancho.cpp` is the fixed loader Windows hooks
-  in; it loads the current `macjanela.cpp` DLL); `src/titulos`: the title bars without the shell.
-- `src/menu`: context menus on top of the real Windows shell extensions.
-- `src/comum`: shared code (names, language, glass, shadows).
+All the code lives in `rust-teste/` (a Cargo workspace):
+
+- `shell`: the shell (menu bar, Dock, Spotlight, Control Center, Mission Control, Dynamic Island, Liquid Glass...).
+- `apps/*`: Finder, System Settings (`ajustes`), Activity Monitor (`monitor`) and the other built-in apps.
+- `janelas`: Mac title bars injected into other apps' windows; `dialogo`: the Mac-style Open/Save panels and
+  alerts.
+- `comum`: shared code (names, language files in `comum/idioma`, glass, shadows, settings).
 - `instalador`: install, update and uninstall scripts. `tools`: build and packaging tools.
 - `icones`: icon packs (Sequoia, Tahoe) and SF Symbols.
+- `src/`: the old C++ edition, kept for reference only. Pull requests there are not accepted anymore.
 
 ## Performance
 
